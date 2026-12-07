@@ -1,14 +1,13 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// The Last Light of Gull Rock: a point-and-click adventure. Mira has until nightfall to light
+// the lighthouse on Gull Rock, and every step of the way is a small puzzle of its own. The chain
+// runs like this: the key is tucked under the doormat; it opens the shed, where the oil can waits;
+// the cat will only give up its hidden matches for smoked fish; oil frees the lighthouse door;
+// and once the lamp is fuelled, lighting it wins the night. This entrypoint hands in that game
+// and nothing else — the game/ folder beside this file, plain static files a desktop browser
+// loads offline, copied to the output directory with screenshots/ and a dossier.json summary
+// for the judge, built with the vendored make.fun library.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// To play it in a browser, run `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
@@ -43,6 +42,10 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // The entrypoint's own sign-off, once the dossier is safely on disk: name the game and say
+  // where its summary went, so a run's stderr shows the handover happened.
+  const GAME_TITLE = 'The Last Light of Gull Rock';
+  console.error(`${GAME_TITLE}: dossier.json written to ${out}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
